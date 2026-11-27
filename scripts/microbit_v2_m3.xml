@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<test name="microbit_v2_m3" version="1.0">
+    <connect resource="dut_usb" protocol="usb"/>
+
+    <step name="MB-01 USB 串口和协议版本" timeout="1">
+        <send id="0" data="56"/>
+        <wait id="0" min_len="4" match_data="5A 56 00">
+            <field var="version" offset="3" length="1" raw="true"/>
+        </wait>
+        <limit value="${version}" eq="1"/>
+    </step>
+
+    <step name="MB-02 5×5 LED 点阵" timeout="1" on_fail="continue">
+        <send id="0" data="4C"/>
+        <wait id="0" min_len="3" match_data="5A 4C 00"/>
+        <limit mode="manual" prompt="观察至少两个完整周期。25 个像素应同步全亮、全灭，无缺灯或常亮。符合选合格，否则选不合格。此时不要按键。"/>
+    </step>
+
+    <step name="MB-03 按键操作" timeout="1">
+        <send id="0" data="43"/>
+        <wait id="0" min_len="3" match_data="5A 43 00"/>
+        <limit mode="manual" prompt="点阵已退出闪烁。现在按下并松开 A 键一次，再按下并松开 B 键一次。操作完成选合格，随后由脚本读取计数。无法操作请取消。"/>
+    </step>
+
+    <step name="MB-04 A 键计数" timeout="1" on_fail="continue">
+        <send id="0" data="41"/>
+        <wait id="0" min_len="4" match_data="5A 41 00">
+            <field var="presses" offset="3" length="1" raw="true"/>
+        </wait>
+        <limit value="${presses}" eq="1" unit="次"/>
+    </step>
+
+    <step name="MB-05 B 键计数" timeout="1">
+        <send id="0" data="42"/>
+        <wait id="0" min_len="4" match_data="5A 42 00">
+            <field var="presses" offset="3" length="1" raw="true"/>
+        </wait>
+        <limit value="${presses}" eq="1" unit="次"/>
+    </step>
+
+    <disconnect resource="dut_usb"/>
+</test>

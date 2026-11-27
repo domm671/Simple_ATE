@@ -1,0 +1,9 @@
+# 真机模板。应用已实现协议草案后，填入实测参数并启用资源表。
+mode = "production"
+# station_id = "按工位部署填写"
+
+# [resources.dut_usb]
+# type = "usb"
+# port = "按 Windows 工位实际串口填写"
+# baudrate = 115200  # 草案参数，按 DUT 应用确认
+# frame_gap = 0.02  # 草案参数，按实测时序确认

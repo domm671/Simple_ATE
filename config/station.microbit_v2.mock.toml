@@ -1,0 +1,12 @@
+station_id = "MICROBIT-V2-M3-MOCK"
+mode = "debug"
+
+[storage]
+result_dir = "../data/microbit-v2-m3-mock/results"
+log_dir = "../data/microbit-v2-m3-mock/logs"
+
+[resources.dut_usb]
+type = "usb"
+baudrate = 115200
+frame_gap = 0.02
+mock_script = "mock/microbit_v2_m3.json"

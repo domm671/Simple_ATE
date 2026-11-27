@@ -1,0 +1,8 @@
+station_id = "MICROBIT-V2-MOCK"
+mode = "debug"
+
+[resources.dut_usb]
+type = "usb"
+baudrate = 115200
+frame_gap = 0.02
+mock_script = "mock/microbit-v2.json"

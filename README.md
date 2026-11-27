@@ -21,7 +21,7 @@
 |---|---|---|---|
 | **M1** 无头引擎 + Mock | XML 解析与全量静态校验（错误码 E1xx/E2xx）、顺序执行、send/wait/field 原语、自定义 action 白名单加载、limit 判定 / timeout / retry / delay / 停止标志、Mock 通信（JSON 应答脚本）、结果每步即时保存、run log 与逐帧 trace、CLI 入口 | ✅ 已完成 |
 | **M2** PySide6 界面 | 五区域主窗口、引擎运行于独立 QThread（Qt 信号回主线程刷新）、扫码自动启动、SN 可选正则校验、实时进度与结论配色、内置脚本编辑器（XML 原文 / 图形化树形双页签同步，保存前全量校验） | ✅ 已完成 ||
-| **M3** 真实总线联调 | `python-can`、pyserial 串口/USB CDC、Modbus RTU/ASCII/TCP 适配代码已就位（未装库时有明确报错），真机联调与参数固化待做 | ⬜ 进行中 |
+| **M3** 真实总线联调 | [BBC micro:bit V2 USB CDC 串口样例](docs/microbit-v2-m3.md) 已完成真机联调。CAN、其他串口设备、Modbus RTU/ASCII/TCP 和真机文件传输待测 | ⬜ 进行中 |
 | **M4** MES 扩展点与 Outbox | 已定义 `MesUploader` 协议与 `NullUploader`；上传、退避重试、手动重传、定制类配置化加载待做 | ⬜ 未开始 |
 
 其他说明：

@@ -1,0 +1,9 @@
+{
+  "rules": [
+    {"request_data": "56", "response_data": "5A 56 00 01"},
+    {"request_data": "4C", "response_data": "5A 4C 00"},
+    {"request_data": "43", "response_data": "5A 43 00"},
+    {"request_data": "41", "response_data": "5A 41 00 01"},
+    {"request_data": "42", "response_data": "5A 42 00 01"}
+  ]
+}

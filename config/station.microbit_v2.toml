@@ -1,0 +1,16 @@
+station_id = "MICROBIT-V2-M3-COM5"
+mode = "production"
+
+[storage]
+result_dir = "../data/microbit-v2-m3/results"
+log_dir = "../data/microbit-v2-m3/logs"
+
+[resources.dut_usb]
+type = "usb"
+port = "COM5"
+baudrate = 115200
+bytesize = 8
+parity = "none"
+stopbits = 1
+flowcontrol = "none"
+frame_gap = 0.02

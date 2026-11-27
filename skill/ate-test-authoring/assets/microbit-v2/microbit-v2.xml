@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- 协议草案 v1 的 Mock 联调用例，真机依赖实现该协议的 DUT 应用。 -->
+<test name="microbit_v2_experimental" version="0.1">
+    <connect resource="dut_usb" protocol="usb"/>
+
+    <!-- MB-01：匹配成功应答头，版本字段交由 limit 判定。 -->
+    <step name="ReadProtocolVersion" timeout="0.5">
+        <send id="0" data="A5 01"/>
+        <wait id="0" min_len="4" match_data="5A 01 00">
+            <field var="protocol_version" offset="3" length="1" raw="true"/>
+        </wait>
+        <limit value="${protocol_version}" eq="1"/>
+    </step>
+
+    <!-- MB-02：成功应答后开始人工确认，草案约定 15 秒后自行熄灭。 -->
+    <step name="CheckLedMatrix" timeout="0.5">
+        <send id="0" data="A5 02 01"/>
+        <wait id="0" min_len="3" match_data="5A 02 00"/>
+        <limit mode="manual" prompt="请观察点阵。5×5 共 25 个像素全部点亮时选择合格。"/>
+    </step>
+
+    <disconnect resource="dut_usb"/>
+</test>
